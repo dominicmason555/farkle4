@@ -4,7 +4,7 @@
 namespace farkle {
 
 constexpr uint8_t NUM_DICE = 6U;
-constexpr uint8_t MAX_PLAYERS = 6U;
+constexpr uint8_t MAX_PLAYERS = 4U;
 constexpr uint8_t WAYS_TO_SCORE = 11U;
 
 using Die = uint8_t;
