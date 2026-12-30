@@ -191,7 +191,7 @@ update_finished(State& state)
 {
     *DRAW_COLORS = 3;
     draw_header();
-    text("Game Over!", 5, 20);
+    text("Game Over!", 40, 20);
     const Player winner = state.farkle.winning_player();
     char buf[8U] = {};
     text("Player", 20, 50);
@@ -212,6 +212,9 @@ update()
 
     state.gamepad1_rising = gamepad_rising(GAMEPAD1, true);
     state.num_frames++;
+
+    PALETTE[0] = 0x6E4969;
+    PALETTE[2] = 0xD7D9D7;
 
     switch (state.farkle.game_state()) {
         case Farkle::GameSM::Initial: {
