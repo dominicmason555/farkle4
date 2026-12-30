@@ -84,7 +84,8 @@ void
 update_initial(State& state)
 {
     *DRAW_COLORS = 3;
-    Score score_cap = 5000;
+    draw_header();
+    Score score_cap = 1000;
     text("First to ", 5, 70);
     char buf[32] = {};
     num2str(buf, 32, score_cap);
@@ -139,7 +140,7 @@ update_turn_rolling(State& state)
     if (state.farkle.result() == Farkle::ActionResult::HotDice) {
         text("Hot Dice! Roll again", 0, 60);
     }
-    text("\x80 Roll   \x81 Bank", 20, 150);
+    text("\x80 Roll   \x81 Bank", 20, 0);
     if (state.gamepad1_rising & BUTTON_1) {
         state.farkle.take_action(Farkle::Action::Roll);
     } else if (state.gamepad1_rising & BUTTON_2) {
@@ -178,8 +179,13 @@ void
 update_finished(State& state)
 {
     *DRAW_COLORS = 3;
+    draw_header();
     text("Game Over!", 5, 20);
-    draw_current_player(state, 20, 50);
+    const Player winner = state.farkle.winning_player();
+    char buf[8U] = {};
+    text("Player", 20, 50);
+    num2str(buf, 2U, winner + 1U);
+    text(buf, 75, 50);
     text("Wins!", 93, 50);
     text("Press \x81 to", 35, 80);
     text("start again", 35, 90);
@@ -195,8 +201,6 @@ update()
 
     state.gamepad1_rising = gamepad_rising(GAMEPAD1, true);
     state.num_frames++;
-
-    draw_header();
 
     switch (state.farkle.game_state()) {
         case Farkle::GameSM::Initial: {

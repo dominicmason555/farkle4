@@ -93,6 +93,20 @@ Farkle::game_state() const
     return state.game_state;
 }
 
+Player
+Farkle::winning_player() const
+{
+    Player winner = 0U;
+    Score highscore = 0U;
+    for (Player p = 0U; p < state.num_players; p++) {
+        if (state.scores[p] > highscore) {
+            highscore = state.scores[p];
+            winner = p;
+        }
+    }
+    return winner;
+}
+
 /**
  * Adapted/stolen from https://en.wikipedia.org/wiki/Xorshift
  **/

@@ -4,7 +4,7 @@
 namespace farkle {
 
 constexpr uint8_t NUM_DICE = 6U;
-constexpr uint8_t MAX_PLAYERS = 4U;
+constexpr uint8_t MAX_PLAYERS = 5U;
 constexpr uint8_t WAYS_TO_SCORE = 11U;
 
 using Die = uint8_t;
@@ -92,6 +92,8 @@ class Farkle
     GameSM game_state() const;
 
     Player current_player() const;
+
+    Player winning_player() const;
 
     ActionResult result() const;
 
