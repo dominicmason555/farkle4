@@ -11,14 +11,18 @@ using namespace farkle;
 struct State
 {
     Farkle farkle;
-    uint8_t gamepad1_rising;
     uint32_t num_frames;
+    Score score_cap;
+    uint8_t gamepad1_rising;
 };
 
 const uint8_t smiley[] = {
     0b11000011, 0b10000001, 0b00100100, 0b00100100,
     0b00000000, 0b00100100, 0b10011001, 0b11000011,
 };
+
+constexpr Score SCORE_CAP_MAX = 50000;
+constexpr Score SCORE_CAP_MIN = 1000;
 
 void
 draw_header()
@@ -85,27 +89,34 @@ update_initial(State& state)
 {
     *DRAW_COLORS = 3;
     draw_header();
-    Score score_cap = 1000;
     text("First to ", 5, 70);
     char buf[32] = {};
-    num2str(buf, 32, score_cap);
-    text(buf, 80, 70);
+    num2str(buf, 32, state.score_cap);
+    text(buf, 75, 70);
     text("Wins", 120, 70);
+    text("\x84\x85", 83, 80);
     uint8_t players = state.farkle.num_players();
     if (players == 0U) {
         state.farkle.add_player();
+        state.score_cap = 5000;
     }
     num2str(buf, 32, players);
-    text(buf, 20, 40);
-    text("Player Game", 38, 40);
+    text(buf, 25, 40);
+    text("Player Game", 43, 40);
     text("\x80 to Add Player", 20, 100);
     text("Press \x81 to Start", 16, 130);
     if (state.gamepad1_rising & BUTTON_1) {
         state.farkle.add_player();
     } else if (state.gamepad1_rising & BUTTON_2) {
         state.farkle.seed_rng(state.num_frames);
-        state.farkle.set_score_cap(score_cap);
+        state.farkle.set_score_cap(state.score_cap);
         state.farkle.prepare_turn();
+    } else if ((state.gamepad1_rising & BUTTON_RIGHT) &&
+               state.score_cap < SCORE_CAP_MAX) {
+        state.score_cap += 500;
+    } else if ((state.gamepad1_rising & BUTTON_LEFT) &&
+               state.score_cap > SCORE_CAP_MIN) {
+        state.score_cap -= 500;
     }
 }
 
